@@ -1,0 +1,22 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "parallax-story/story",
+	"title": "Parallax Story",
+	"category": "design",
+	"icon": "images-alt2",
+	"description": "A story told in layered scenes that move as the visitor scrolls.",
+	"keywords": [ "parallax", "scroll", "story", "depth" ],
+	"textdomain": "parallax-story",
+	"attributes": {
+		"align": { "type": "string", "default": "full" },
+		"sceneLength": { "type": "number", "default": 200 }
+	},
+	"supports": { "align": [ "full" ], "anchor": true, "html": false },
+	"allowedBlocks": [ "parallax-story/scene" ],
+	"editorScript": "parallax-story-editor",
+	"viewScript": "parallax-story-view",
+	"style": "parallax-story",
+	"editorStyle": "parallax-story-editor",
+	"render": "file:./render.php"
+}

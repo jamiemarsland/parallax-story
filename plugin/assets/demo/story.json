@@ -1,0 +1,70 @@
+{
+	"title": "Headwater",
+	"anchor": "headwater",
+	"scenes": [
+		{
+			"back": "1-back.webp",
+			"mid": "1-mid.webp",
+			"near": "1-near.webp",
+			"alt": "Sunrise behind a range of mountains, with a snowy peak and dark pine trees.",
+			"camera": "forward",
+			"position": "top center",
+			"copyWidth": 100,
+			"tucked": true,
+			"textColor": "#fff3e0",
+			"heading": "Headwater"
+		},
+		{
+			"back": "2-back.webp",
+			"mid": "2-mid.webp",
+			"near": "2-near.webp",
+			"alt": "A waterfall dropping into a pool in a misty pine forest.",
+			"camera": "right",
+			"enter": "through",
+			"position": "top left",
+			"copyWidth": 34,
+			"textColor": "#0f302c",
+			"heading": "Up here you could step across it",
+			"text": "Snowmelt finds a crack in the rock, then a gully, then a way down through the pines.",
+			"focalPoint": {
+				"x": 0.68,
+				"y": 0.5
+			}
+		},
+		{
+			"back": "3-back.webp",
+			"mid": "3-mid.webp",
+			"near": "3-near.webp",
+			"alt": "A river winding through golden fields to a village with a stone bridge and a water mill.",
+			"camera": "left",
+			"enter": "wipe",
+			"position": "top center",
+			"copyWidth": 46,
+			"textColor": "#4a2410",
+			"heading": "By the valley it has work to do",
+			"text": "It turns the mill, waters the fields and gives the village a reason for its bridge."
+		},
+		{
+			"back": "4-back.webp",
+			"mid": "4-mid.webp",
+			"near": "4-near.webp",
+			"alt": "A moonlit sea with a sailing boat and a lighthouse on a cliff.",
+			"camera": "forward",
+			"enter": "rise",
+			"position": "center left",
+			"copyWidth": 32,
+			"textColor": "#f3ead4",
+			"heading": "Then the tide takes over",
+			"text": "The fresh water meets the salt, the banks fall away and the boats head out.",
+			"button": {
+				"text": "Go back to the start",
+				"url": "#headwater",
+				"color": "#0a1430"
+			},
+			"focalPoint": {
+				"x": 0.4,
+				"y": 0.5
+			}
+		}
+	]
+}

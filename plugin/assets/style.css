@@ -1,0 +1,101 @@
+/* Base: scenes stacked one after another. This is also the no-script and reduced-motion view. */
+.wp-block-parallax-story-scene {
+	position: relative;
+	display: grid;
+	min-height: 100vh;
+	min-height: 100svh;
+	overflow: hidden;
+	margin: 0;
+	isolation: isolate;
+}
+
+.ps-layer {
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+}
+
+.ps-layer img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	max-width: none;
+	object-fit: cover;
+	object-position: var(--ps-focal, 50% 50%);
+}
+
+.ps-back { z-index: 0; }
+.ps-mid { z-index: 2; }
+.ps-near { z-index: 3; }
+
+.ps-copy {
+	position: relative;
+	z-index: 4;
+	display: grid;
+	box-sizing: border-box;
+	padding: clamp(5rem, 13vh, 9rem) clamp(1.5rem, 8vw, 9rem);
+	pointer-events: none;
+}
+
+.ps-tucked > .ps-copy { z-index: 1; }
+.ps-y-top { align-items: start; }
+.ps-y-center { align-items: center; }
+.ps-y-bottom { align-items: end; }
+.ps-x-left { justify-items: start; }
+.ps-x-center { justify-items: center; }
+.ps-x-right { justify-items: end; }
+
+.ps-copy-inner {
+	position: relative;
+	width: min(100%, var(--ps-copy-width, 36rem));
+}
+
+.ps-copy-inner > * { pointer-events: auto; }
+.ps-copy-inner p { text-wrap: pretty; }
+.ps-copy-inner > * + * { margin-block-start: 1.25rem; }
+.ps-copy-inner > :first-child { margin-block-start: 0; }
+.ps-copy-inner > :last-child { margin-block-end: 0; }
+.ps-copy-inner :is(h1, h2, h3, h4, h5, h6) { color: inherit; text-wrap: balance; }
+
+/* Optional soft shade behind the text. It fades out before its own edge. */
+.ps-copy-inner::before {
+	content: "";
+	position: absolute;
+	z-index: -1;
+	inset: -45% -35%;
+	background: radial-gradient(closest-side, var(--ps-veil, transparent) 45%, transparent);
+	opacity: var(--ps-veil-strength, 0);
+	pointer-events: none;
+}
+
+/* Below 600px the admin bar scrolls away with the page. */
+.wp-block-parallax-story-story { --ps-top: var(--wp-admin--admin-bar--height, 0px); }
+
+/* Live: one pinned stage, with every scene on it. */
+.wp-block-parallax-story-story.is-live {
+	height: calc(var(--ps-scenes) * var(--ps-length) * 1vh + 100vh);
+}
+
+.is-live > .ps-stage {
+	position: sticky;
+	top: var(--ps-top);
+	height: calc(100vh - var(--ps-top));
+	height: calc(100dvh - var(--ps-top));
+	overflow: hidden;
+}
+
+.is-live .wp-block-parallax-story-scene {
+	position: absolute;
+	inset: 0;
+	min-height: 0;
+	pointer-events: none;
+}
+
+.is-live .ps-layer { will-change: transform; }
+.is-live .is-offstage { z-index: -1; }
+.is-live .is-offstage > .ps-layer { visibility: hidden; will-change: auto; }
+
+@media (max-width: 600px) {
+	.wp-block-parallax-story-story { --ps-top: 0px; }
+	.ps-copy { padding: 5.5rem 1.5rem; }
+}

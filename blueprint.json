@@ -1,0 +1,39 @@
+{
+	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
+	"meta": {
+		"title": "Parallax Story",
+		"description": "A scroll-driven story told in layered pictures, with every word and picture editable in WordPress.",
+		"author": "jamiemarsland",
+		"categories": [
+			"Website"
+		]
+	},
+	"login": true,
+	"preferredVersions": {
+		"php": "8.3",
+		"wp": "latest"
+	},
+	"steps": [
+		{
+			"step": "setSiteOptions",
+			"options": {
+				"blogname": "Headwater",
+				"blogdescription": "One river, from the first trickle to the sea."
+			}
+		},
+		{
+			"step": "installPlugin",
+			"pluginData": {
+				"resource": "url",
+				"url": "https://raw.githubusercontent.com/jamiemarsland/parallax-story/main/parallax-story.zip"
+			},
+			"options": {
+				"activate": true
+			}
+		},
+		{
+			"step": "runPHP",
+			"code": "<?php\nrequire_once '/wordpress/wp-load.php';\n\n// Start clean, so the story is the whole site.\nforeach ( get_posts( array( 'post_type' => array( 'post', 'page' ), 'post_status' => 'any', 'numberposts' => -1 ) ) as $old ) {\n\twp_delete_post( $old->ID, true );\n}\n\n$story = parallax_story_demo();\n$page  = wp_insert_post(\n\twp_slash(\n\t\tarray(\n\t\t\t'post_type'     => 'page',\n\t\t\t'post_status'   => 'publish',\n\t\t\t'post_title'    => $story['title'],\n\t\t\t'post_content'  => parallax_story_markup( $story ),\n\t\t\t'page_template' => 'parallax-story-canvas',\n\t\t)\n\t),\n\ttrue\n);\nif ( is_wp_error( $page ) ) {\n\tthrow new Exception( $page->get_error_message() );\n}\nupdate_option( 'show_on_front', 'page' );\nupdate_option( 'page_on_front', $page );\n"
+		}
+	]
+}
