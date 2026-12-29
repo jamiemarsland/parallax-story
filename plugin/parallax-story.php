@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Parallax Story
  * Description:       Scroll-driven stories made from layered pictures. Each scene has a back, middle and front picture, with normal editable blocks in between.
- * Version:           0.1.0
+ * Version:           0.1.1
  * Requires at least: 6.7
  * Requires PHP:      7.4
  * License:           GPL-2.0-or-later
@@ -11,7 +11,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'PARALLAX_STORY_VERSION', '0.1.0' );
+define( 'PARALLAX_STORY_VERSION', '0.1.1' );
 define( 'PARALLAX_STORY_DIR', plugin_dir_path( __FILE__ ) );
 define( 'PARALLAX_STORY_URL', plugin_dir_url( __FILE__ ) );
 

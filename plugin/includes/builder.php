@@ -11,13 +11,14 @@ function parallax_story_layer( $layer, $id, $url, $alt ) {
 	$attrs = array(
 		'alt'      => $alt,
 		'sizes'    => '(max-aspect-ratio: 16/9) 200vh, 120vw',
-		'decoding' => 'auto',
+		// Set here so WordPress doesn't add "async", which paints the layers at different moments.
+		'decoding' => 'sync',
 		'loading'  => 'eager',
 	);
 	$img   = $id ? wp_get_attachment_image( $id, 'full', false, $attrs ) : '';
 
 	if ( ! $img && $url ) {
-		$img = sprintf( '<img src="%s" alt="%s" />', esc_url( $url ), esc_attr( $alt ) );
+		$img = sprintf( '<img src="%s" alt="%s" decoding="sync" loading="eager" />', esc_url( $url ), esc_attr( $alt ) );
 	}
 	return $img ? sprintf( '<div class="ps-layer ps-%s">%s</div>', esc_attr( $layer ), $img ) : '';
 }

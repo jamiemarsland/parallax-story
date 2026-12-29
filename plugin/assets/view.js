@@ -198,6 +198,13 @@
 		window.addEventListener( 'resize', request );
 		reduced.addEventListener( 'change', setMode );
 		setMode();
+
+		// Decode later scenes ahead of time, so they don't stutter or flash as they arrive.
+		window.addEventListener( 'load', function () {
+			stage.querySelectorAll( '.ps-layer img' ).forEach( function ( img ) {
+				img.decode().catch( function () {} );
+			} );
+		} );
 	}
 
 	document.querySelectorAll( '.wp-block-parallax-story-story' ).forEach( Story );

@@ -1,7 +1,7 @@
 === Parallax Story ===
 Requires at least: 6.7
 Requires PHP: 7.4
-Stable tag: 0.1.0
+Stable tag: 0.1.1
 License: GPLv2 or later
 
 Scroll-driven stories made from layered pictures.
